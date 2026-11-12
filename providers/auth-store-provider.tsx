@@ -1,4 +1,5 @@
 "use client"
+import { connectAuthStore } from "@/lib/api/http";
 // auth store를 하위 컴포넌트에 전달하고, useAuthStore()는 그 저장소에서 필요한 값을 읽는 함수
 
 import { AuthState, createAuthStore } from "@/stores/auth-store";
@@ -15,7 +16,12 @@ export function AuthStoreProvider({
   const [store] = useState(() => createAuthStore())
 
   useEffect(() => {
+    connectAuthStore(store)
     store.getState().restoreAccessToken()
+
+    return () => {
+      connectAuthStore(null)
+    }
   }, [ store ])
 
   return (

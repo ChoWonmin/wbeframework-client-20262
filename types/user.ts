@@ -20,3 +20,14 @@ export type LoginResponse = {
   tokenType: string
   expiresIn: number
 }
+
+export type SignUpRequest = {
+  email: string
+  password: string
+  nickname: string
+}
+
+export type SignUpResponse = {
+  id: number
+}
+

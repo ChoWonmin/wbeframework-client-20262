@@ -3,6 +3,7 @@ import "./globals.css";
 import { ReactNode } from "react";
 import { AuthStoreProvider } from "@/providers/auth-store-provider";
 import AppShell from "@/components/layout/AppShell";
+import { QueryProvider } from "@/providers/query-provider";
 
 export const metadata: Metadata = {
   title: "웹 프레임워크 실습",
@@ -15,11 +16,13 @@ export default function RootLayout(
   return (
     <html lang="ko">
       <body> 
-        <AuthStoreProvider>
-          <AppShell>
-            {children}
-          </AppShell>
-        </AuthStoreProvider>
+        <QueryProvider>
+          <AuthStoreProvider>
+            <AppShell>
+              {children}
+            </AppShell>
+          </AuthStoreProvider>
+        </QueryProvider>
       </body>
     </html>
   );

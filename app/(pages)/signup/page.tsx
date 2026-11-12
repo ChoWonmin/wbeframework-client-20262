@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { checkEmail, signUp } from "@/lib/api/user-account";
 import { FocusEvent, SubmitEvent, useRef, useState } from "react";
 
 export default function SignUpPage() {
@@ -32,18 +33,7 @@ export default function SignUpPage() {
     // blur - focus
 
     try {
-      const params = new URLSearchParams({email})
-
-      const response = await fetch(
-        `http://localhost:8080/user-account/check-email?${params}`,
-        { cache: "no-store" }
-      )
-
-      if (!response.ok) {
-        throw new Error("이메일 확인 실패")
-      }
-
-      const duplicated: boolean = await response.json()
+      const duplicated: boolean = await checkEmail(email)
 
       // 입력이 바뀌거나 새 검사가 시작된 경우
       if (version !== emailCheckVersion.current) {
@@ -76,28 +66,8 @@ export default function SignUpPage() {
     const password = String(formData.get("password"))
     const nickname = String(formData.get("nickname"))
 
-    console.log(email, nickname, password) // email, password, nickname 출력
-
-    // spring 회원가입 api 호출
-    // fetch -> axios
-
     try {
-      const response = await fetch("http://localhost:8080/user-account/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({  // javascript object notations
-          email, password, nickname
-        })
-      })
-  
-      if (!response.ok) {
-        alert(`회원가입에 실패했습니다. ${response.status}`)
-        return
-      }
-  
-      const data = await response.json()
+      const data = await signUp({email, password, nickname})
       alert(`회원가입 완료! ID : ${data.id}`)
 
     } catch {
