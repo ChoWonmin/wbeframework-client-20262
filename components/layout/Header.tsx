@@ -26,6 +26,7 @@ export default function Header() {
             !isHydrated? <></> : (
               accessToken? (
                 <>
+                  <Link href="/chat" className={buttonVariants({ variant: "ghost"})}> 채팅 </Link>
                   <Link href="/me" className={buttonVariants({ variant: "ghost"})}> 내정보 </Link>
                   <Button onClick={handleLogout}>
                     로그아웃

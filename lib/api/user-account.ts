@@ -1,5 +1,24 @@
-import { LoginRequest, LoginResponse, MeResponse, SignUpRequest, SignUpResponse } from "@/types/user";
+import { AvatarRespone, LoginRequest, LoginResponse, MeResponse, SignUpRequest, SignUpResponse } from "@/types/user";
 import { apiFetch } from "./http";
+
+export async function updateAvatar(accessToken: string, avatarId: number): Promise<void> {
+  await apiFetch("/user-account/me/avatar", {
+    method: "PUT",
+    accessToken,
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ avatarId })
+  })
+}
+
+export async function getAvatars(accessToken: string, signal?: AbortSignal): Promise<AvatarRespone[]> {
+  const response = await apiFetch("/user-account/avatars", {
+    accessToken, signal
+  })
+
+  return response.json()
+}
 
 export async function getMe(accessToken: string, signal?: AbortSignal): Promise<MeResponse> {
   const response = await apiFetch("/user-account/me", {

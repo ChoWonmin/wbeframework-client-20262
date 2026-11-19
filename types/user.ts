@@ -1,7 +1,14 @@
+export type AvatarRespone = {
+  id: number
+  src: string
+  bgColor: string
+}
+
 export type MeResponse = {
   id: number
   email: string
   nickname: string
+  avatar: AvatarRespone | null
 }
 
 export type MeResult = {

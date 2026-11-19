@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query"
 import { getMe } from "@/lib/api/user-account"
 import { formatTime } from "@/lib/formatTime"
 import { cn } from "cn"
+import ChatMessage from "@/components/chat/chatMessage"
 
 export default function ChatPage() {
   const accessToken = useAuthStore(state => state.accessToken)
@@ -127,41 +128,9 @@ export default function ChatPage() {
       <div ref={messageListRef} className="h-[600px] space-y-2 overflow-y-auto rounded-lg border p-4 bg-blue-50">
         {
           messages.map((message, i) => (
-            <div key={i} className="flex wrap-break-word">
-              {
-                message.userAccountId === myId && <div className="pl-4 flex-1">
-                  <div className="flex flex-row-reverse ">
-                    <div className="bg-white px-4 py-2 rounded-lg">
-                      <div> {message.content} </div>
-                    </div>
-                    <div className={cn("flex items-end justify-end text-xs bg-red-200 min-w-20")}> { formatTime(message.sentAt) } </div>
-                  </div>
-                </div>
-              }
-              
-              {
-                message.userAccountId !== myId && (
-                  <>
-                    <div className="size-20 bg-amber-200 rounded-full">
-                    </div>
-                    <div className="pl-4 flex-1">
-                      <div className="text-sm"> { message.nickname } </div>
-                      <div className="flex">
-                        <div className="bg-orange-200 px-4 py-2 rounded-lg">
-                          <div> {message.content} </div>
-                        </div>
-                        <div className="flex items-end min-w-20 pl-2 text-xs"> { formatTime(message.sentAt) } </div>
-                      </div>
-                    </div>
-                    <div className="w-40">
-                    </div>
-                  </>
-                )
-              }
+            <div key={i}>
+              <ChatMessage message={message} mine={myId === message.userAccountId} ></ChatMessage>
             </div>
-
-            // 채팅 말풍선 component로 만들기
-            // props는 message, isMine
           ))
           
         }
