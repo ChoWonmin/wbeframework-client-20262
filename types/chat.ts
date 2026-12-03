@@ -1,11 +1,14 @@
 import { AvatarRespone } from "./user"
 
 export type ChatResponse = {
+  id: number
+  roomId: number
+
   userAccountId: number
   nickname: string
   content: string
   sentAt: string
-  avatar: AvatarRespone
+  avatar: AvatarRespone | null
 }
 
 export type ChatRoomResponse = {

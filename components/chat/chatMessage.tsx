@@ -2,6 +2,7 @@ import { formatTime } from "@/lib/formatTime";
 import { cn } from "@/lib/utils";
 import { ChatResponse } from "@/types/chat";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import AvatarProfile from "./AvatarProfile";
 
 
 export default function ChatMessage({ message, mine }: { message:ChatResponse, mine: boolean }) {
@@ -21,10 +22,8 @@ export default function ChatMessage({ message, mine }: { message:ChatResponse, m
       {
         !mine && (
           <>
-            <Avatar className="size-20">
-              <AvatarImage src={message.avatar.src} />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
+            <AvatarProfile avatar={message.avatar} />
+
             <div className="pl-4 flex-1">
               <div className="text-sm"> { message.nickname } </div>
               <div className="flex">
